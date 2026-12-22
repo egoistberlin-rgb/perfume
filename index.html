@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELORA</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080808;color:#f3e5c3;font-family:Georgia,serif;overflow-x:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 35px;position:fixed;width:100%;background:rgba(0,0,0,.85);z-index:20}
+nav a{color:#f3e5c3;text-decoration:none;margin:0 12px;font-size:12px;letter-spacing:1px}
+.logo{font-size:24px;letter-spacing:5px}
+.cart{background:#d4af37;color:#000;padding:8px 16px;border-radius:30px;font-weight:bold;cursor:pointer}
+
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:space-between;padding:120px 50px 60px;background:radial-gradient(circle at 70% 50%,#2a1f0a,#080808 65%)}
+.hero small{color:#d4af37;letter-spacing:4px}
+.hero h1{font-size:58px;font-weight:400;line-height:1.05;margin:18px 0}
+.hero h1 span{color:#d4af37;font-style:italic}
+.hero p{color:#aaa;max-width:420px;line-height:1.7}
+.hero img{width:380px;max-width:45%;height:480px;object-fit:cover;border-radius:20px;box-shadow:0 0 100px rgba(212,175,55,.45);animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+button{background:#d4af37;color:#000;padding:14px 30px;border:none;border-radius:30px;font-weight:bold;cursor:pointer;margin-top:25px}
+
+.section{padding:100px 40px;text-align:center}
+.section small{color:#d4af37;letter-spacing:4px}
+.section h2{font-size:48px;font-weight:400;margin:14px 0}
+.section h2 span{color:#d4af37;font-style:italic}
+.section p{color:#aaa;max-width:600px;margin:auto;line-height:1.7}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1100px;margin:45px auto}
+.card{background:#12100c;border:1px solid #2a2415;border-radius:18px;padding:18px;transition:.3s}
+.card:hover{transform:translateY(-8px);border-color:#d4af37}
+.card img{width:100%;height:240px;object-fit:cover;border-radius:12px}
+.card h3{margin:16px 0 6px;font-weight:400}
+.card p{font-size:13px}
+.price{color:#d4af37;font-size:19px;margin-top:10px}
+
+.notes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;max-width:1000px;margin:40px auto}
+.note{border:1px solid #2a2415;border-radius:18px;padding:30px 20px;background:#100e0a}
+.note div{font-size:42px}
+.note h3{color:#d4af37;margin:12px 0}
+
+.story{display:flex;align-items:center;gap:50px;text-align:left;max-width:1100px;margin:auto}
+.story img{width:45%;height:420px;object-fit:cover;border-radius:20px}
+
+.cta{background:radial-gradient(circle,#2a1f0a,#080808 70%);padding:110px 30px;text-align:center}
+.cta h2{font-size:54px;font-weight:400}
+.cta h2 span{color:#d4af37;font-style:italic}
+footer{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;padding:60px 40px;border-top:1px solid #222;color:#888;font-size:14px;line-height:2}
+footer b{color:#f3e5c3;letter-spacing:2px}
+
+.drawer{position:fixed;right:-380px;top:0;width:350px;max-width:90%;height:100%;background:#14110b;z-index:50;padding:25px;transition:.3s}
+.drawer.open{right:0}
+.item{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #333}
+.total{display:flex;justify-content:space-between;font-size:20px;margin:25px 0;font-weight:bold}
+
+@media(max-width:800px){
+.hero{flex-direction:column;text-align:center;padding-top:110px}
+.hero h1{font-size:40px}.hero img{max-width:85%;height:380px;margin-top:35px}
+.grid{grid-template-columns:1fr 1fr}.notes{grid-template-columns:1fr}
+.story{flex-direction:column;text-align:center}.story img{width:100%}
+footer{grid-template-columns:1fr 1fr}nav a{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">VELORA</div>
+<div><a href="#">HOME</a><a href="#shop">SHOP</a><a href="#story">ABOUT</a><a href="#notes">NOTES</a><a href="#">CONTACT</a></div>
+<div class="cart" onclick="toggleCart()">🛒 <span id="count">0</span></div>
+</nav>
+
+<section class="hero">
+<div>
+<small>PREMIUM COLLECTION</small>
+<h1>More Than a Fragrance,<br><span>It's a Presence</span></h1>
+<p>Move Ideas, Luxury Dreams. Ek spray, aur poora room tumhe yaad rakhega. Long lasting, royal, unforgettable.</p>
+<button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">EXPLORE COLLECTION →</button>
+</div>
+<img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=800">
+</section>
+
+<section class="section" id="shop">
+<small>OUR SIGNATURE</small>
+<h2>Product <span>Collection</span></h2>
+<div class="grid" id="grid"></div>
+</section>
+
+<section class="section" style="background:#0d0b08">
+<small>360° EXPERIENCE</small>
+<h2>Har Angle Se <span>Royal</span></h2>
+<p>Bottle ko dekho, notes ko samjho, fir apni pehchan chuno.</p>
+<img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=900" style="width:420px;max-width:90%;height:420px;object-fit:cover;border-radius:50%;margin-top:35px;box-shadow:0 0 90px rgba(212,175,55,.4)">
+<div style="color:#d4af37;font-size:28px;margin-top:15px">360°</div>
+</section>
+
+<section class="section" id="story">
+<div class="story">
+<img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=800">
+<div>
+<small>BRAND STORY</small>
+<h2>Brand <span>Story</span></h2>
+<p>VELORA ek khushboo nahi, ek ehsaas hai. France ke oils, Arab ki oud, aur Bharat ki mitti ki garmaahat - teeno ek bottle me.</p>
+<button>OUR STORY →</button>
+</div>
+</div>
+</section>
+
+<section class="section" id="notes" style="background:#0d0b08">
+<small>FRAGRANCE NOTES</small>
+<h2>Top, Heart <span>& Base</span></h2>
+<div class="notes">
+<div class="note"><div>🍋</div><h3>Top Notes</h3><p>Bergamot, Lemon, Pink Pepper<br><small>Pehle 15 minute ki taazgi</small></p></div>
+<div class="note"><div>🌹</div><h3>Heart Notes</h3><p>Rose, Jasmine, Saffron<br><small>Asli pehchan yahi hai</small></p></div>
+<div class="note"><div>🪵</div><h3>Base Notes</h3><p>Oud, Amber, Musk, Vanilla<br><small>12 ghante tak rehne wali</small></p></div>
+</div>
+</section>
+
+<section class="cta">
+<small style="color:#d4af37;letter-spacing:4px">PREMIUM CTA</small>
+<h2>More Than<br><span>Perfume</span></h2>
+<p style="color:#aaa;margin:18px auto;max-width:500px;line-height:1.7">Apni presence ko khushboo se pehle pahunchao.</p>
+<button onclick="addToCart('Velora Noir',149)">SHOP NOW - $149</button>
+</section>
+
+<footer>
+<div><b>VELORA</b><br>Luxury Fragrance House</div>
+<div><b>About Us</b><br>Our Story<br>Ingredients<br>Stores</div>
+<div><b>Quick Links</b><br>Shop<br>Bestsellers<br>Gift Sets</div>
+<div><b>Contact Us</b><br>hello@velora.com<br>Instagram<br>WhatsApp</div>
+</footer>
+
+<div class="drawer" id="drawer">
+<span style="float:right;cursor:pointer;font-size:22px" onclick="toggleCart()">✕</span>
+<h3 style="font-size:26px;margin-bottom:20px">Your Cart 🛒</h3>
+<div id="items"><p style="color:#888">Cart khaali hai.</p></div>
+<div class="total"><span>Total</span><span id="total">$0</span></div>
+<button style="width:100%" onclick="checkout()">Place Order →</button>
+</div>
+
+<script>
+const products=[
+["Velora Noir","Oud • Amber • Musk",149,"https://images.unsplash.com/photo-1541643600914-78b084683601?w=600"],
+["Velora Gold","Saffron • Rose • Vanilla",179,"https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600"],
+["Velora Blanc","Jasmine • Citrus • Musk",129,"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600"],
+["Velora Royal","Leather • Oud • Spice",199,"https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=600"]
+];
+let cart=[];
+document.getElementById('grid').innerHTML=products.map(p=>`
+<div class="card">
+<img src="${p[3]}"><h3>${p[0]}</h3><p>${p[1]}</p>
+<div class="price">$${p[2]}</div>
+<button onclick="addToCart('${p[0]}',${p[2]})">ADD TO CART</button>
+</div>`).join('');
+
+function addToCart(n,p){cart.push({n,p});render();}
+function render(){
+document.getElementById('count').innerText=cart.length;
+document.getElementById('total').innerText="$"+cart.reduce((s,i)=>s+i.p,0);
+document.getElementById('items').innerHTML=cart.length?cart.map((i,x)=>`<div class="item"><span>${i.n}</span><span>$${i.p} <b style="color:red;cursor:pointer" onclick="cart.splice(${x},1);render()">✕</b></span></div>`).join(''):'<p style="color:#888">Cart khaali hai.</p>';
+}
+function toggleCart(){document.getElementById('drawer').classList.toggle('open')}
+function checkout(){if(!cart.length)return alert("Pehle perfume add karo 😅");alert("Order ho gaya! 🎉 Total "+document.getElementById('total').innerText);cart=[];render();toggleCart();}
+</script>
+</body>
+</html>
